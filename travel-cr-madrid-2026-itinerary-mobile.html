@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Viaje CR ↔ Madrid — mayo 2026 (móvil)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Paleta ref. Explore.Color: #404328 olive · #1C262F navy · #994D7D plum · #868872 sage · #7F706F taupe */
+    :root {
+      --olive-deep: #404328;
+      --ink-navy: #1c262f;
+      --plum: #994d7d;
+      --sage-stone: #868872;
+      --taupe: #7f706f;
+      --bg: #f4f5f3;
+      --surface: #fdfcfa;
+      --ink: var(--ink-navy);
+      --muted: var(--taupe);
+      --accent: var(--plum);
+      --accent-structural: var(--olive-deep);
+      --accent-soft: rgba(134, 136, 114, 0.18);
+      --warn-bg: rgba(153, 77, 125, 0.08);
+      --warn-border: var(--plum);
+      --radius: 1rem;
+      --shadow: 0 12px 36px rgba(28, 38, 47, 0.1);
+      --shadow-sm: 0 4px 14px rgba(28, 38, 47, 0.07);
+      --font-sans: "Instrument Sans", system-ui, sans-serif;
+      --font-serif: "Literata", Georgia, serif;
+      --tap: max(44px, 2.75rem);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(120% 80% at 100% -20%, rgba(153, 77, 125, 0.06), transparent 50%),
+        radial-gradient(85% 55% at 0% 100%, rgba(64, 67, 40, 0.07), transparent 46%), var(--bg);
+      padding-bottom: 4rem;
+    }
+
+    header.hero {
+      position: relative;
+      color: #fff;
+      overflow: clip;
+      min-height: 14rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--ink-navy) url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(28, 38, 47, 0.9) 0%, rgba(64, 67, 40, 0.82) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: clamp(1.75rem, 5vw, 2.75rem) 1.25rem 2rem;
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 5.5vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero-meta {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      font-weight: 500;
+      color: #fffef7;
+      text-shadow:
+        0 0 1px rgba(28, 38, 47, 0.95),
+        0 1px 3px rgba(28, 38, 47, 0.65),
+        0 0 24px rgba(28, 38, 47, 0.45);
+    }
+
+    .hero-meta strong {
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow:
+        0 0 1px rgba(28, 38, 47, 0.95),
+        0 1px 3px rgba(28, 38, 47, 0.7);
+    }
+
+    .top-bar {
+      max-width: 44rem;
+      margin: -1.75rem auto 0;
+      position: relative;
+      z-index: 2;
+      padding: 0 1.25rem;
+    }
+
+    .card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-pills a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--accent);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(134, 136, 114, 0.35);
+    }
+
+    .card-pills a.print-link {
+      color: var(--muted);
+      border-color: rgba(127, 112, 111, 0.28);
+    }
+
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: clamp(2rem, 6vw, 2.75rem);
+    }
+
+    section > h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 4vw, 1.65rem);
+      font-weight: 600;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--ink);
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: clamp(1.1rem, 3vw, 1.35rem);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(134, 136, 114, 0.22);
+    }
+
+    figure.place {
+      margin: 0 0 1rem;
+      border-radius: calc(var(--radius) - 0.15rem);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    figure.place img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.015);
+      transition: transform 0.4s ease;
+    }
+
+    @media (hover: hover) {
+      figure.place:hover img { transform: scale(1.045); }
+    }
+
+    figure.place figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.92);
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.62));
+      line-height: 1.35;
+    }
+
+    .table-wrap {
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(134, 136, 114, 0.28);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: min(560px, 100%);
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(134, 136, 114, 0.2);
+    }
+
+    thead th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(134, 136, 114, 0.12);
+      font-weight: 700;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    code, .mono {
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 0.86em;
+      background: rgba(64, 67, 40, 0.1);
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.35rem;
+      color: var(--olive-deep);
+      word-break: break-word;
+    }
+
+    ul.clean {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    ul.clean li + li {
+      margin-top: 0.35rem;
+    }
+
+    .callout-warn {
+      margin: 1rem 0;
+      padding: 1rem 1.1rem;
+      background: var(--warn-bg);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--warn-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-warn strong { color: #6f365a; }
+
+    blockquote.sheet {
+      margin: 1.25rem 0;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid rgba(134, 136, 114, 0.35);
+      font-size: 0.95rem;
+      color: var(--accent-structural);
+    }
+
+    a:not(.pill-link) {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.15em;
+    }
+
+    footer.site {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer.site a {
+      color: inherit;
+      font-weight: 600;
+    }
+
+    hr.sep {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(134, 136, 114, 0.45) 22%, rgba(153, 77, 125, 0.25) 78%, transparent);
+      margin: 2rem 0;
+    }
+
+    aside.img-credit {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-bg" role="presentation" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1>Viaje Costa Rica ↔ Madrid — mayo&nbsp;2026</h1>
+      <p class="hero-meta"><strong>Pasajeros:</strong> Elizabeth Fallas Hidalgo · Christian Josue Martinez Mora<br />
+        <strong>Ventana:</strong> salida 2 may · regreso 16 may (~15 noches)</p>
+      <aside class="img-credit" style="opacity:.85;color:rgba(255,255,255,.75);margin-bottom:0">Fondo: foto de avión (Unsplash).</aside>
+    </div>
+  </header>
+
+  <div class="top-bar">
+    <nav class="card-pills card" aria-label="Ir a sección">
+      <a href="#resumen">Resumen rápido</a>
+      <a href="#vuelos-transatlanticos">E9 Iberia</a>
+      <a href="#madrid-mary">Madrid · Mary</a>
+      <a href="#edin-hosp">Edimburgo</a>
+      <a href="#highlands">Highlands</a>
+      <a href="#tren-lumo">Lumo Londres</a>
+      <a href="#lon-airbnb">Londres Airbnb</a>
+      <a href="#bus-paris">BlaBla París</a>
+      <a href="#hotel-paris">Le Petit Borda</a>
+      <a href="#ryanair-bc">FR3122 · BCN</a>
+      <a href="#hospitalet">L'Hospitalet</a>
+      <a href="#iryo-mad">iryo MAD</a>
+      <a href="#madrid-josped">Madrid · Josped</a>
+      <a href="#checklist">Checklist</a>
+      <a class="print-link" href="./travel-cr-madrid-2026-itinerary-print-a4.html">Versión A4 para imprimir</a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="resumen" class="card">
+      <h2>Resumen rápido</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Qué</th><th>Cuándo</th><th>Notas</th></tr></thead><tbody>
+        <tr><td>Vuelo ida CR → Madrid</td><td>Sáb <strong>2 may</strong> · <strong>21:10</strong> · <strong>E9 858</strong></td><td>Asientos en sección siguientes.</td></tr>
+        <tr><td><strong>⚠</strong> Alojamiento noche 2→3</td><td class="muted"><em>Por definir</em></td><td>Airbnb Mary entra <strong>3 may 16:00</strong></td></tr>
+        <tr><td>Airbnb Madrid (<strong>Mary</strong>)</td><td><strong>3 may 16:00</strong> → <strong>5 may 11:00</strong></td><td>⚠ <a href="#conflicto-airbnb-rfr">Ryanair 5 may</a> · Maps en <a href="#madrid-mary">Madrid</a></td></tr>
+        <tr><td>MAD→EDI Ryanair FR188</td><td>Mar <strong>5 may</strong> · <strong>10:45</strong>→<strong>12:40</strong></td><td><span class="mono">Q8FI3B</span> · pasabordo Ryanair app</td></tr>
+        <tr><td>Edimburgo The Shore</td><td>Entrada <strong>5 may 15:00–20:00</strong> · Check-out vie <strong>8 may 08:00–10:00</strong></td><td>3 noches · doble baño compartido</td></tr>
+        <tr><td>Excursión Highlands</td><td><strong>Jue 7 may</strong> · salida <strong>07:15</strong> · ~11 h</td><td>Estar antes <strong>07:00</strong> · Caffe Nero</td></tr>
+        <tr><td>Tren Lumo</td><td><strong>Vie 8 may</strong> · <strong>08:26</strong>→<strong>12:46</strong></td><td><span class="mono">983355866397</span> · Trainline</td></tr>
+        <tr><td>Londres Franciene</td><td><strong>8 may 14:00</strong> → <strong>11 may 11:00</strong></td><td>3 noches</td></tr>
+        <tr><td>BlaBlaBus Victoria→Bercy</td><td><strong>Lun 11 may 20:00</strong> · llegada <strong>mar 12 ~06:15</strong></td><td><span class="mono">2TV961</span> · 5A</td></tr>
+        <tr><td>Paris Le Petit Borda</td><td><strong>Mar 12 15:00</strong> · checkout <strong>mié 13 11:00</strong></td><td>Hotels.com <span class="mono">72073684185961</span></td></tr>
+        <tr><td>Ryanair BVA→BCN FR3122</td><td><strong>Mié 13</strong> · <strong>18:25</strong>→<strong>20:10</strong></td><td>Pasabordo solo app Ryanair</td></tr>
+        <tr><td>Airbnb Hospitalet Nicolás</td><td>Entrada <strong>mié 13 13:00</strong> · checkout <strong>vie 15 11:00</strong></td><td>⚠ <a href="#late-hospitalet">Entrada tardía</a></td></tr>
+        <tr><td>iryo Sants→Atocha</td><td><strong>Vie 15</strong> · <strong>19:40</strong>→<strong>22:42</strong></td><td>Omio <span class="mono">BYODOD</span> · coche <strong>5</strong> <span class="mono">9A/9B</span></td></tr>
+        <tr><td>Madrid (<strong>Josped</strong>)</td><td><strong>Vie 15 15:00</strong> → <strong>sáb 16 11:00</strong></td><td>⚠ <a href="#late-josped">Late check‑in iryo</a></td></tr>
+        <tr><td>E9 vuelta Madrid→CR</td><td><strong>Sáb 16 · 15:25</strong> · <strong>E9 857</strong></td><td>Asientos sin asignar</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="vuelos-transatlanticos">
+      <figure class="place" aria-label="Viñeta tropica Costa Rica">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Arenal_Volcano%2C_Costa_Rica.jpg/1280px-Arenal_Volcano%2C_Costa_Rica.jpg" alt="Volcán Arenal Costa Rica naturaleza" width="1280" height="851" loading="lazy" decoding="async" />
+        <figcaption>Volcán Arenal · naturaleza de Costa Rica (commons; autor y licencia en página del archivo).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Vuelos transatlánticos</h2>
+        <p><strong>Localizador:</strong> <span class="mono">WVRW8F</span></p>
+        <div class="table-wrap"><table><thead><tr><th>Sentido</th><th>Fecha</th><th>Hora</th><th>Vuelo</th><th>Ruta</th></tr></thead><tbody>
+          <tr><td><strong>Ida</strong></td><td>Sáb 2 may</td><td>21:10</td><td><strong>E9 858</strong></td><td>CR→Madrid</td></tr>
+          <tr><td><strong>Vuelta</strong></td><td>Sáb 16 may</td><td>15:25</td><td><strong>E9 857</strong></td><td>Madrid→CR</td></tr>
+        </tbody></table></div>
+        <h3>Asientos E9</h3>
+        <div class="table-wrap"><table><thead><tr><th>Persona</th><th>Ida E9</th><th>Vuelta</th></tr></thead><tbody>
+          <tr><td>Elizabeth</td><td><strong>44J</strong></td><td>Sin asignar</td></tr>
+          <tr><td>Josue</td><td><strong>45J</strong></td><td>Sin asignar</td></tr>
+        </tbody></table></div>
+        <p>Antes del aeropuerto: pasabordo en app wallet, documentación, facturación en mostrador si aplica.</p>
+      </div>
+    </section>
+
+    <section id="ryanair-mad-edi">
+      <div class="card">
+        <h3>Ryanair MAD→EDI FR188</h3>
+        <p>Reserva: <span class="mono">Q8FI3B</span>. Check-in habitual en la app Ryanair.</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th scope="row">Fecha</th><td>Martes <strong>5 may 2026</strong></td></tr>
+          <tr><th scope="row">Salida</th><td><strong>10:45</strong> MAD</td></tr>
+          <tr><th scope="row">Llegada</th><td><strong>12:40</strong> EDI</td></tr>
+        </tbody></table></div>
+        <p>Asientos FR188 · Josue <strong>25B</strong> · Elizabeth <strong>25C</strong></p>
+        <div class="callout-warn" id="conflicto-airbnb-rfr">
+          <strong>Conflicto 5 may (Madrid):</strong> checkout Mary <strong>11:00</strong> vs Ryanair <strong>10:45 MAD</strong> — early checkout Mary, consigna Barajas u otra salida madrugadora.
+        </div>
+      </div>
+    </section>
+
+    <section id="madrid-mary">
+      <a id="enlaces-google-maps"></a>
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Gran_V%C3%ADa_%28Madrid%29_1.jpg/1280px-Gran_V%C3%ADa_%28Madrid%29_1.jpg" alt="Gran Vía Madrid" width="1280" height="853" loading="lazy" decoding="async" />
+        <figcaption>Gran Vía · Madrid centro (commons; autor y licencia en página del archivo).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Madrid — Airbnb Mary (3–5 may)</h2>
+        <p><strong>Habitación en Madrid · Mary</strong></p>
+        <p><strong>Dirección:</strong> Calle Castillo de Oropesa <strong>9</strong>, Bajo Izquierdo — <strong>28037</strong> Madrid</p>
+        <ul class="clean">
+          <li>Check-in: dom <strong>3 may · 16:00</strong></li>
+          <li>Check-out: mar <strong>5 may · 11:00</strong></li>
+          <li>Wi‑Fi · red <span class="mono">DIGIFIBRA-d6Ex</span> (clave en Airbnb)</li>
+        </ul>
+        <p><strong>Maps</strong>: <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Castillo+de+Oropesa%2C+9%2C+28037+Madrid">Alojamiento</a>
+          · <a href="https://www.google.com/maps/search/?api=1&amp;query=Aeropuerto+Adolfo+Su%C3%A1rez+Madrid-Barajas">MAD Barajas</a>
+          · <a href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh+Airport+EDI+EGPH">EDI</a></p>
+      </div>
+    </section>
+
+    <a id="edimburgo-hospedaje"></a>
+    <section id="edin-hosp">
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Edinburgh_from_Arthur%27s_Seat.jpg/1280px-Edinburgh_from_Arthur%27s_Seat.jpg" alt="Ciudad Edimburgo vista panorámica desde Arthur Seat" width="1280" height="960" loading="lazy" decoding="async" />
+        <figcaption>Edimburgo desde Arthur’s Seat · Escocia (Wikimedia Commons; ver página del archivo para licencia y autor).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Edimburgo — hospedaje The Shore</h2>
+        <p>Double Rooms with Shared Bathroom — <strong>2/10 East Cromwell Street</strong>, EH6 6HF</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th scope="row">Check-in</th><td>Mar <strong>5 may</strong> entre <strong>15:00–20:00</strong></td></tr>
+          <tr><th scope="row">Check-out</th><td>Vie <strong>8 may</strong> entre <strong>08:00–10:00</strong></td></tr>
+        </tbody></table></div>
+        <p><strong>Maps</strong>:
+          <a id="enlaces-google-maps-edimburgo"></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=2%2F10+East+Cromwell+Street%2C+Edinburgh+EH6+6HF">Hospedaje</a></p>
+      </div>
+    </section>
+
+    <a id="edimburgo-excursion-highlands"></a>
+    <section id="highlands">
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Glenfinnan_viaduct.jpg/1280px-Glenfinnan_viaduct.jpg" alt="Viaducto Glenfinnan Escocia montañas Highland" width="1280" height="718" loading="lazy" decoding="async" />
+        <figcaption>Viaducto de Glenfinnan · paisaje para excursión tipo Highlands.</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Excursión GetYourGuide · Highlands</h2>
+        <p><strong>Ref:</strong> <span class="mono">GYGKBF7W5RG</span> · PIN <span class="mono">Glr/RkPq</span></p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>Fecha salida</th><td>Jueves <strong>7 may</strong> · <strong>07:15</strong> · ~11 h</td></tr>
+          <tr><th>Inicio encu</th><td><strong>Caffe Nero</strong>, 1 Parliament Sqr EH1 — antes <strong>07:00</strong></td></tr>
+          <tr><th>Término</th><td><strong>22 St Andrew Square EH2</strong> (tram / pie)</td></tr>
+        </tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Punto Maps</th><th>Links</th></tr></thead><tbody>
+          <tr><td>Parliament Sq</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=1+Parliament+Square%2C+Edinburgh">Abrir Maps</a></td></tr>
+          <tr><td>Fin St Andrew Sq</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=22+St+Andrew+Square%2C+Edinburgh">Abrir</a></td></tr>
+          <tr><td>Waverley</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh+Waverley+railway+station">Abrir</a></td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <a id="conflicto-checkout-tren-8may"></a>
+    <a id="tren-edi-kings-cross"></a>
+    <section id="tren-lumo">
+      <figure class="place">
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1200&q=80" alt="Estación británica y andenes ferroviarios" width="1200" height="675" loading="lazy" decoding="async" />
+        <figcaption>Inspiración vía Londres‑Edinburgh (Unsplash).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Tren Lumo · Waverley → King’s Cross</h2>
+        <p><span class="mono">983355866397</span></p>
+        <p><strong>Vie 8 may</strong> · <strong>08:26</strong>→<strong>12:46</strong> (~4 h 20).</p>
+        <div class="callout-warn"><strong>Ventana corta ese día:</strong> checkout hospedaje <strong>08:00–10:00</strong> ⇒ salir desde <strong>08:00</strong> y llegar rápido a Waverley (taxi / Uber).</div>
+      </div>
+    </section>
+
+    <a id="londres-airbnb"></a>
+    <section id="lon-airbnb">
+      <figure class="place">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80" alt="Londres, Big Ben desde el Thames" width="1200" height="675" loading="lazy" decoding="async" />
+        <figcaption>Londres — panorama icónico (Unsplash).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Londres — Airbnb Franciene</h2>
+        <p><strong>212 Rotherhithe New Road</strong> · check-in vie <strong>8 may desde 14:00</strong> · checkout lun <strong>11 may 11:00</strong></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=212+Rotherhithe+New+Road+London">Google Maps Airbnb</a></p>
+      </div>
+    </section>
+
+    <a id="bla-londres-paris"></a>
+    <section id="bus-paris">
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Paris_Night.jpg/1280px-Paris_Night.jpg" alt="Paris de noche con Torre Eiffel iluminada" width="1280" height="404" loading="lazy" decoding="async" />
+        <figcaption>París vista nocturna con Torre Eiffel (commons; ver página del archivo para licencia).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>BlaBlaCar Bus Londres→París</h2>
+        <p><span class="mono">2TV961</span> · bus 1254 · Lun <strong>11 may 20:00 Victoria</strong> → Mar <strong>12 may ~06:15 Bercy</strong>.</p>
+        <p>Urgencias trayecto (Francia): <span class="mono">+33 (0)1 70 96 86 40</span>.</p>
+        <p>Llegar <strong>≥19:45</strong> Victoria Coach (<strong>164 Buckingham Palace Rd</strong>).</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>Victoria Maps</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Victoria+Coach+Station+London">Maps</a></td></tr>
+          <tr><th>Bercy Maps</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Gare+routière+Bercy-Seine+Paris">Maps</a></td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <a id="paris-le-petit-borda"></a>
+    <section id="hotel-paris">
+      <div class="card">
+        <h2>París — Le Petit Borda</h2>
+        <p><strong>Hotels.com</strong> itinerary <span class="mono">72073684185961</span></p>
+        <p><strong>4 Rue Borda</strong>, <strong>75003</strong>. Check-in mar <strong>12 may 15:00</strong> · checkout mié <strong>13 · 11:00</strong></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4+Rue+Borda,+75003+Paris+France">Google Maps hotel</a> · Metro <strong>Arts et Métiers</strong>.</p>
+        <div class="callout-warn">Beauvais dista ~85 km del centro: plan traslado día <strong>mié 13</strong>.</div>
+      </div>
+    </section>
+
+    <a id="ryanair-fr3122-bva-bcn"></a>
+    <section id="ryanair-bc">
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Sagrada_Familia.jpg/1280px-Sagrada_Familia.jpg" alt="Basílica Sagrada Familia Barcelona" width="1280" height="1927" loading="lazy" decoding="async" />
+        <figcaption>Sagrada Família · Barcelona (foto referencial cercana zona BCN).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Ryanair BVA→BCN · FR3122</h2>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>Fecha salida · llegada </th><td>Mié 13 may · <strong>18:25</strong>→<strong>20:10</strong></td></tr>
+          <tr><th>Aeropuertos</th><td>Beauvais → Barcelona El Prat</td></tr>
+        </tbody></table></div>
+        <p>Pasajeros registrados Josue · Elizabeth · localizador en cuenta Ryanair (titular Christian).</p>
+        <p>Llegada El Prat <strong>L9/bus/taxi</strong> hasta Hospitalet (~40–60 min).</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><th>BVA Maps</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport+Paris-Beauvais-Till%C3%A9+BVA">Maps</a></td></tr>
+          <tr><th>BCN Maps</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Barcelona+El+Prat+Airport">Maps</a></td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <a id="hospitalet-airbnb"></a>
+    <section id="hospitalet">
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Barcelona_from_Tibidabo.jpg" alt="Panorámica Barcelona desde el Tibidabo" width="564" height="564" loading="lazy" decoding="async" />
+        <figcaption>Vista de Barcelona desde el Tibidabo (área metropolitana · referencia cercana Hospitalet).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>L'Hospitalet — Nicolás Alejandro</h2>
+        <p><strong>Carrer de Ponsich 6</strong>.</p>
+        <ul class="clean">
+          <li>Mié <strong>13 may</strong>, entrada desde <strong>13:00</strong></li>
+          <li>Vie <strong>15 may</strong> checkout <strong>11:00</strong></li>
+        </ul>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Ponsich+6%2C+L%27Hospitalet+de+Llobregat">Google Maps Alojamiento</a></p>
+        <div class="callout-warn" id="late-hospitalet"><strong>Llegada real tarde ese mié:</strong> vamos de BCN <strong>~20:10</strong> → coordinación con Nicolás para llave/código después de esa hora.</div>
+      </div>
+    </section>
+
+    <a id="iryo-bcnsants-atocha"></a>
+    <blockquote class="sheet" style="margin:0 auto 2rem;">
+      <strong>Josped madrid ese viernes tarde:</strong> iryo llega tardío a Atocha — ver <a href="#madrid-josped">Madrid Josped</a> sobre late check‑in.
+    </blockquote>
+
+    <section id="iryo-mad">
+      <figure class="place">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80" alt="Tren de alta velocidad en estación española soleada" width="1200" height="675" loading="lazy" decoding="async" />
+        <figcaption>HST · AVE · referencia española (Unsplash).</figcaption>
+      </figure>
+      <div class="card">
+        <h2>iryo Barcelona Sants → Madrid Atocha</h2>
+        <p><strong>Omio</strong>: <span class="mono">BYODOD</span> · tren vista <strong>06200</strong> · clase Inicial · <strong>vie 15 may</strong>.</p>
+        <p>Atocha Alma Grandes nomenclatura completa habitual.</p>
+        <div class="table-wrap"><table><thead><tr><th>Salida→Llegada</th><th>Asientos carro</th></tr></thead><tbody>
+          <tr><td><strong>19:40 Sants → 22:42 Atocha</strong></td><td>Carro <strong>5 · 9A &amp; 9B</strong></td></tr>
+        </tbody></table></div>
+        <p>El <strong>vie 15</strong>, tras dejar <strong>Ponsich (~11:00)</strong>, queda un <strong>margen holgado (~8&nbsp;h típicos)</strong> hasta el tren: comidas, <strong>consignación habitual en Sants</strong> si hace falta, y estar en andén con <strong>anticipo habitual 30–45&nbsp;min</strong> (**~19:00** como última meta orientativa ante colas).</p>
+        <p><strong>Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Barcelona+Sants+railway+station">Sants</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Madrid+Atocha+railway+station">Atocha</a></p>
+        <p>Traslado tardío Atocha→corregidor: metro / cercanías <strong>C-1?</strong>/ taxi (**20–35 min** típicos).</p>
+      </div>
+    </section>
+
+    <a id="madrid-airbnb-josped"></a>
+    <a id="conflicto-checkin-josped-15may"></a>
+    <section id="madrid-josped">
+      <figure class="place">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Palacio_de_Cristal_del_Retiro.jpg/1280px-Palacio_de_Cristal_del_Retiro.jpg" alt="Palacio de Cristal del Retiro Madrid" width="1280" height="960" loading="lazy" decoding="async" />
+        <figcaption>Palacio de Cristal · Parque del Retiro, Madrid · referencia de zona cercana al alojamiento Josped.</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Madrid — Josped (vie 15→sáb pre‑E9)</h2>
+        <p>Habitación en Madrid · cama doble · <strong>Josped host</strong></p>
+        <p><strong>Calle Corregidor Rodrigo Rodríguez nº 11</strong>, <strong>28007</strong> Madrid</p>
+        <ul class="clean">
+          <li>Check-in viernes desde <strong>15:00 app</strong> · llegada efectiva muy tarde vía iryo</li>
+          <li>Checkout <strong>sáb 16 may</strong> antes de <strong>11:00</strong> <em>(hora Airbnb)</em></li>
+          <li>Confirmación keys en Airbnb + mensajes a Josped</li>
+        </ul>
+        <p><strong>Maps</strong>:
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Corregidor+Rodrigo+Rodr%C3%ADguez%2C+11%2C+28007+Madrid">Alojam</a>,
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Madrid+Atocha+railway+station">Atocha iryo llegada</a>,
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Aeropuerto+Adolfo+Su%C3%A1rez+Madrid-Barajas">MAD día E9 vuelta</a></p>
+        <div class="callout-warn" id="late-josped"><strong>Conflicto check-in:</strong> anuncio 15h vs <strong>tren llega ~22:42</strong>. Mensaje Josped para acceso después de esa hora + transbordo tardío.</div>
+      </div>
+    </section>
+
+    <hr class="sep" />
+
+    <section id="checklist">
+      <div class="card">
+        <h2>Pendientes / checklist</h2>
+        <ul class="clean" style="list-style:square;color:var(--ink);font-weight:500">
+          <li><strong>Noche 2→3 may:</strong> vuelo noche anterior · Airbnb empieza <strong>3 may 16:00</strong> · añadir hotel u opción si hace falta</li>
+          <li><strong>5 may Madrid:</strong> conflicto Airbnb Mary checkout <strong>11:00</strong> vs <strong>FR188 10:45 MAD</strong> — early checkout, consigna Barajas u otra vía (<a href="#conflicto-airbnb-rfr">detalle</a>)</li>
+          <li><strong>5 may EDI (~12:40):</strong> traslado hasta The Shore para ventana <strong>15:00–20:00</strong> (tram / AIRLINK)</li>
+          <li><strong>Jue 7 Highlands:</strong> salir muy pronto · <strong>GYG</strong> offline · fin en <strong>St Andrew Square</strong> (no mismo punto salida)</li>
+          <li><strong>UK 2026:</strong> ETA u otros requisitos según pasaporte antes del viaje</li>
+          <li><strong>Asientos</strong> vuelta <strong>E9 857:</strong> asignar cuando abra la aerolínea</li>
+          <li><strong>Vie 8 may:</strong> checkout Edimburgo en cuanto se pueda → <strong>Waverley 08:26</strong> Lumo (<a href="#tren-lumo">tren</a>) · QR Trainline cargado</li>
+          <li><strong>Vie 8 after King’s Cross:</strong> llegada <strong>~12:46</strong> → Airbnb Rotherhithe entrada <strong>14:00</strong></li>
+          <li><strong>Lun 11 Londres:</strong> checkout Franciene <strong>≤11:00</strong> · Victoria Coach Station antes de <strong>19:45</strong> · salida bus <strong>20:00</strong></li>
+          <li>Confirmar segunda plaza Elizabeth en BlaBla mismo localizador <span class="mono">2TV961</span></li>
+          <li><strong>Mar 12 París (~06:15):</strong> tiempo libre hasta check-in hotel <strong>15:00</strong> (<a href="#hotel-paris">Le Petit Borda</a>)</li>
+          <li><strong>Mié 13:</strong> check-out hotel <strong>≤11:00</strong> · traslado largo centro → <strong>BVA</strong> · <strong>FR3122</strong></li>
+          <li><strong>Mié 13 noche BCN:</strong> escribir a <strong>Nicolás</strong> entrada tardía respecto FR3122</li>
+          <li><strong>Vie 15:</strong> escribir a <strong>Josped</strong> entrada tardía respecto iryo Atocha</li>
+          <li><strong>Sáb 16:</strong> checkout Josped <strong>≤11:00</strong> → margen hasta <strong>E9 ~15:25 MAD</strong> (consigna / brunch / Barajas con margen de seguridad)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <strong>Fotos:</strong> varias ciudad / paisaje son de <strong>Wikimedia Commons</strong> (véase pie de foto y <a href="https://creativecommons.org/">licencias en la página del archivo</a>). El héroe y Londres · trenes UK/ES siguen en <strong>Unsplash</strong> —
+    <a href="https://unsplash.com/license" target="_blank" rel="noopener">unsplash.com/license</a>.
+    Las imágenes son referencia únicamente; las direcciones exactas están en texto.
+    <br />Versión papel A4: <a href="./travel-cr-madrid-2026-itinerary-print-a4.html">travel-cr-madrid-2026-itinerary-print-a4.html</a>
+  </footer>
+</body>
+</html>

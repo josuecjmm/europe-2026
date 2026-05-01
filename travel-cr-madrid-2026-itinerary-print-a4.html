@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Viaje CR ↔ Madrid — mayo 2026 · A4 imprimir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Paleta ref. Explore.Color: #404328 · #1C262F · #994D7D · #868872 · #7F706F */
+    :root {
+      --olive-deep: #404328;
+      --ink-navy: #1c262f;
+      --plum: #994d7d;
+      --sage-stone: #868872;
+      --taupe: #7f706f;
+      --paper: #fdfcfa;
+      --ink: var(--ink-navy);
+      --edge: rgba(134, 136, 114, 0.45);
+      --accent: var(--plum);
+      --heading: var(--ink-navy);
+      --warn-border: var(--plum);
+      --sans: "Spline Sans", system-ui, sans-serif;
+      --serif: "Literata", Georgia, serif;
+      --cols: repeat(18, minmax(0, 6.85mm));
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      background: #a8a596;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    body {
+      margin: 1.75rem auto 2rem;
+      max-width: 210mm;
+      min-height: 297mm;
+      font-family: var(--sans);
+      font-size: 9pt;
+      line-height: 1.32;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    @media print {
+      body {
+        margin: 0;
+        box-shadow: none;
+      }
+      html {
+        background: none;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    header.doc-head {
+      display: grid;
+      grid-template-columns: var(--cols);
+      gap: 0 2mm;
+      padding: 6mm 8mm 0;
+      align-items: end;
+      border-bottom: 0.65pt solid var(--edge);
+    }
+
+    .doc-brand {
+      grid-column: 1 / span 12;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 14pt;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 4mm;
+      text-wrap: balance;
+      color: var(--heading);
+    }
+
+    .doc-meta {
+      grid-column: 13 / span 6;
+      font-size: 8.25pt;
+      text-align: right;
+      line-height: 1.52;
+      color: var(--ink-navy);
+      margin: 0 0 4mm;
+      font-weight: 500;
+    }
+
+    .doc-meta strong {
+      color: var(--olive-deep);
+      font-weight: 700;
+    }
+
+    .photo-ribbon {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 1.2mm;
+      margin: 0 0 4mm;
+    }
+
+    .photo-ribbon figure {
+      margin: 0;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 1.2mm;
+      border: 0.5pt solid rgba(134, 136, 114, 0.4);
+      break-inside: avoid;
+    }
+
+    .photo-ribbon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-ribbon figcaption {
+      position: absolute;
+      font-size: 5.4pt;
+      color: rgba(255, 255, 255, 0.95);
+      background: rgba(0, 0, 0, 0.5);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1mm;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wrap {
+      padding: 5mm 8mm 10mm;
+    }
+
+    nav.screen-only {
+      font-size: 8pt;
+      margin-bottom: 5mm;
+      padding: 2.5mm 3mm;
+      background: rgba(153, 77, 125, 0.08);
+      border-radius: 2mm;
+    }
+
+    @media print {
+      nav.screen-only {
+        display: none;
+      }
+    }
+
+    nav.screen-only a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    section {
+      margin-bottom: 5mm;
+    }
+
+    section > h2 {
+      font-family: var(--serif);
+      font-size: 11pt;
+      margin: 0 0 2mm;
+      color: var(--heading);
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 8.5pt;
+      margin: 3mm 0 1mm;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.75pt;
+      margin: 2mm 0;
+    }
+
+    thead th {
+      background: rgba(64, 67, 40, 0.1);
+      color: var(--olive-deep);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 6.65pt;
+    }
+
+    th,
+    td {
+      padding: 1mm 2mm;
+      border: 0.38pt solid rgba(134, 136, 114, 0.35);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(134, 136, 114, 0.07);
+    }
+
+    .muted {
+      color: var(--taupe);
+      font-weight: normal;
+    }
+
+    .mono {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 94%;
+      letter-spacing: 0.03em;
+    }
+
+    ul.compact {
+      margin: 1mm 0 3mm;
+      padding-left: 3.4mm;
+    }
+
+    ul.compact li {
+      margin: 0 0 0.8mm;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+
+    @media print {
+      .two-col {
+        gap: 2.5mm;
+      }
+      .avoid-break.two-col > * {
+        break-inside: avoid;
+      }
+    }
+
+    @media screen and (max-width: 700px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .warn {
+      background: rgba(153, 77, 125, 0.09);
+      border-left: 1.25mm solid var(--warn-border);
+      padding: 2mm;
+      margin: 2mm 0;
+      font-size: 8pt;
+      break-inside: avoid;
+      color: var(--ink-navy);
+    }
+
+    footer.legal-foot {
+      font-size: 5.8pt;
+      color: var(--taupe);
+      border-top: 0.55pt dashed var(--edge);
+      padding-top: 2.5mm;
+      margin-top: 4mm;
+      line-height: 1.35;
+    }
+
+    footer.legal-foot a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    a {
+      color: var(--accent);
+      word-break: break-word;
+      text-decoration-thickness: 0.05em;
+    }
+
+    hr.slim {
+      border: none;
+      border-top: 0.4pt dashed rgba(134, 136, 114, 0.5);
+      margin: 3mm 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      .photo-ribbon figcaption {
+        font-size: 5pt;
+      }
+      html,
+      body {
+        background: #fff !important;
+      }
+      .photo-ribbon img {
+        filter: saturate(0.88) brightness(1.03);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-head">
+    <h1 class="doc-brand">Viaje Costa Rica ↔ Madrid — mayo&nbsp;2026</h1>
+    <p class="doc-meta">
+      <strong>Pasajeros</strong><br />
+      Elizabeth Fallas Hidalgo · Christian Josue Martinez Mora<br />
+      <strong>Ventana</strong><br />
+      salida 2 may · regreso 16 may (~15 noches)
+    </p>
+
+    <div class="photo-ribbon" aria-label="Viñetas de ciudades y transporte · referencia Ilustrativo">
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Arenal_Volcano%2C_Costa_Rica.jpg/1280px-Arenal_Volcano%2C_Costa_Rica.jpg" alt="" width="256" loading="lazy" decoding="async" /><figcaption>Costa Rica</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Gran_V%C3%ADa_%28Madrid%29_1.jpg/1280px-Gran_V%C3%ADa_%28Madrid%29_1.jpg" alt="" width="256" loading="lazy" decoding="async" /><figcaption>Madrid</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Edinburgh_from_Arthur%27s_Seat.jpg/1280px-Edinburgh_from_Arthur%27s_Seat.jpg" alt="" width="256" loading="lazy" decoding="async" /><figcaption>Edimburgo</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Glenfinnan_viaduct.jpg/1280px-Glenfinnan_viaduct.jpg" alt="" width="256" loading="lazy" decoding="async" /><figcaption>Highlands</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&amp;fit=crop&amp;w=512&amp;q=75" alt="" width="256" loading="lazy" decoding="async" /><figcaption>Londres</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Paris_Night.jpg/1280px-Paris_Night.jpg" alt="" width="256" loading="lazy" decoding="async" /><figcaption>París</figcaption></figure>
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Sagrada_Familia.jpg/1280px-Sagrada_Familia.jpg" alt="" width="256" loading="lazy" decoding="async" /><figcaption>BCN</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=512&amp;q=75" alt="" width="256" loading="lazy" decoding="async" /><figcaption>Tren</figcaption></figure>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <nav class="screen-only">
+      Esta hoja está optimizada para <strong>PDF / impresora A4</strong> (abre vista previa · «Guardar como PDF» está bien).
+      · <a href="./travel-cr-madrid-2026-itinerary-mobile.html">versión táctil móvil con más fotos</a>.
+    </nav>
+
+    <section class="avoid-break">
+      <h2>Timeline · resumen</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width:22%">Trayecto / alojamiento</th>
+            <th scope="col" style="width:28%">Ventana fecha / hora</th>
+            <th>Códigos y notas rápidas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>CR → MAD · E9 <strong>ida</strong></td><td>Sáb 2 may · 21:10</td><td>Localiz global <span class="mono">WVRW8F</span> · vuelo · <strong>858</strong> · Elizabeth <strong>44J</strong> · Josue <strong>45J</strong>.</td></tr>
+          <tr><td class="muted">Noche MAD 2→3</td><td class="muted">—</td><td>Gap: Airbnb siguiente abre dom 3 · 16:00.</td></tr>
+          <tr><td>Airbnb Mary · Mad</td><td>Dom 3 16h → mar 5 11h</td><td>Castillo Oropesa 9 · ⚠ tiempo vs FR188 (ver tabla conflictos).</td></tr>
+          <tr><td>Ryanair FR188</td><td>Mar 5 · 10:45→12:40</td><td><span class="mono">Q8FI3B</span> · 25B/25C</td></tr>
+          <tr><td>Edimburgo hospedaje</td><td>Mar 5 15–20&nbsp;h entrada · Vie 8 8–10&nbsp;h salida</td><td>2/10 Cromwell EH6&nbsp;6HF · UK</td></tr>
+          <tr><td>GYG Highlands</td><td>Jue 7 · 07:15</td><td><span class="mono">GYGKBF7W5RG</span> · encuentro Parliament Sq → fin St Andrew Sq</td></tr>
+          <tr><td>Lumo Waver→Kings</td><td>Vie 8 · 08:26→12:46</td><td><span class="mono">983355866397</span> · <strong>día muy ajustado:</strong> checkout vs tren 08:26</td></tr>
+          <tr><td>Airbnb Franciene Londres</td><td>Vie 8 ≥14&nbsp;h entrada · Lun 11 checkout ≤11&nbsp;h</td><td>212 Rotherhithe New Rd</td></tr>
+          <tr><td>BlaBlaBus LON→Paris</td><td>Lun 11 20:00 · mar ~06:15</td><td><span class="mono">2TV961</span> · 164 Buckingham Palace Rd Victoria</td></tr>
+          <tr><td>Le Petit Borda París</td><td>Mar 12 entrada 15&nbsp;h · Mié 13 checkout ≤11&nbsp;h</td><td>4 Rue Borda · itinerary <span class="mono">72073684185961</span></td></tr>
+          <tr><td>FR3122 BVA→BCN</td><td>Mié 13 · 18:25→20:10</td><td>Localiz Ryanair cuenta titular habitual</td></tr>
+          <tr><td>Airbnb Ponsich</td><td>Mié 13 · desde 13h · vie 15 11&nbsp;h</td><td>Entrada real tarde ese miércoles → <strong>mensajes Nicolás</strong></td></tr>
+          <tr><td>iryo Sants→Atocha</td><td>Vie 15 · 19:40→22:42</td><td>Omio <span class="mono">BYODOD</span> · coches <strong>5</strong> plazas <span class="mono">9A/9B</span></td></tr>
+          <tr><td>Airbnb Josped MAD</td><td>Vie 15 15h sáb 16 11h</td><td>Corregidor Rodríguez&nbsp;11 · <strong>Josped entrada tarde ↔ iryo</strong></td></tr>
+          <tr><td>MAD → CR · E9 (<strong>vuelta</strong>)</td><td>Sáb 16 · 15:25</td><td>Pendientes <strong>asignar asientos</strong> cuando habilite Iberia/E9.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="two-col avoid-break">
+      <section>
+        <h2>Referencias críticos</h2>
+        <table>
+          <tbody>
+            <tr><th>Iberia (localizador global)</th><td><span class="mono">WVRW8F</span></td></tr>
+            <tr><th>Ryanair MAD‑EDI</th><td><span class="mono">Q8FI3B</span></td></tr>
+            <tr><th>Gyg Highlands</th><td><span class="mono">GYGKBF7W5RG</span></td></tr>
+            <tr><th>Lumo Trainline</th><td><span class="mono">983355866397</span></td></tr>
+            <tr><th>BlaBlaBus</th><td><span class="mono">2TV961</span></td></tr>
+            <tr><th>Hotel París Hotels.com</th><td><span class="mono">72073684185961</span></td></tr>
+            <tr><th>Omio iryo</th><td><span class="mono">BYODOD</span> · tren vista <strong>06200</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Conflictos (acción antes del viaje)</h2>
+          <div class="warn"><strong>Madrid martes 5 may:</strong> checkout Mary <strong>11:00</strong> mismo día que Ryanair MAD <strong>10:45</strong>.</div>
+        <div class="warn"><strong>BCN hospedaje (mié 13):</strong> Airbnb permite entrada desde <strong>13:00</strong>, pero el vuelo llega sobre <strong>20:10</strong> + traslado a Ponsich — coordinación de <strong>entrada tardía</strong> con <strong>Nicolás</strong>.</div>
+        <div class="warn"><strong>Madrid Josped viernes noche:</strong> Entrada Airbnb formal <strong>15:00</strong> mismo día que llegáis después de las <strong>22:42 Atocha ~</strong> + traslado — coordinación con Josped.</div>
+      </section>
+    </div>
+
+    <hr class="slim" />
+
+    <section class="two-col avoid-break">
+      <div>
+        <h2>Domicilios (copiar rápido)</h2>
+        <ul class="compact">
+          <li><strong>Mary:</strong> Calle Castillo de Oropesa 9 Baj Izq · 28037 Madrid</li>
+          <li><strong>Edinburgh:</strong> 2/10 East Cromwell St · EH6 6HF · UK</li>
+          <li><strong>London:</strong> 212 Rotherhithe New Road · Londres Sur</li>
+          <li><strong>Paris Hotel:</strong> 4 Rue Borda · Paris 75003</li>
+          <li><strong>L'Hospitalet:</strong> Carrer Ponsich 6 · España</li>
+          <li><strong>Madrid Josped:</strong> Calle Corregidor Rodrigo Rodríguez 11 · 28007</li>
+          <li><strong>Victoria coach:</strong> 164 Buckingham Palace Road · Londres</li>
+          <li><strong>Bercy Seine:</strong> 208‑210 Quai de Bercy Paris 12º</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Gestiones checklist</h2>
+        <ul class="compact">
+          <li>¿Noche madrid 02→03 extra hotel?</li>
+          <li>Resolver Mary / madrugada / consigna Barajas (varias combinaciones válidas).</li>
+          <li>Asignar <strong>asientos transatlánticos vuelta</strong> (E9 857).</li>
+          <li>Confirmar segunda plaza Elizabeth en mismo localizador BlaBla <span class="mono">2TV961</span>.</li>
+          <li>Anfitrión / entrada tardía: <strong>Nicolás</strong> · <strong>Josped</strong>.</li>
+          <li>Mié 13 · traslado París centro ↔ <strong>BVA</strong> con margen (no es cercano).</li>
+          <li>Jue 7 Highlands: ticket offline + estar en <strong>Parliament Sq</strong> antes de las 07:00.</li>
+          <li>UK 2026: <abbr title="Electronic Travel Authorization">ETA</abbr> / requisitos según pasaporte.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="legal-foot">
+      Fotos ciudad/paisaje: principalmente <strong>Wikimedia Commons</strong> (<a href="https://creativecommons.org/" target="_blank" rel="noopener">licencias en la página del archivo</a>). Londres panorámico y tren AVE: <strong>Unsplash</strong>
+      (<a href="https://unsplash.com/license" target="_blank" rel="noopener">licencia Unsplash</a>). Ilustrativo; cada dirección exacta está escrita más abajo.
+      · Diseñado tamaño papel <strong>DIN‑A4</strong> retrato (~210×297 mm margen habitual).
+      Fuente contenido:&nbsp;<code>/docs/travel-cr-madrid-2026-itinerary.md</code>.
+    </footer>
+  </div>
+</body>
+</html>
